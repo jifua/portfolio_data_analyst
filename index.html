@@ -22,7 +22,13 @@
         <a href="#portfolio">Studi Kasus</a>
         <a href="#contact">Kontak</a>
       </div>
-      <a href="CV_Fitria_Rozi_Data_Analyst.pdf" download class="nav-cta">Unduh CV</a>
+      <div class="download-dropdown">
+        <button class="nav-cta dd-trigger" id="ddTrigger">Unduh ▾</button>
+        <div class="dd-menu" id="ddMenu">
+          <a href="CV_Fitria_Rozi_Data_Analyst.pdf" download>📄 Unduh CV</a>
+          <a href="Portfolio_Fitria_Rozi_Data_Analyst.pdf" download>📊 Unduh Portfolio</a>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -46,6 +52,7 @@
             <a href="#portfolio" class="btn btn-primary">Lihat Studi Kasus →</a>
             <a href="https://wa.me/6282384117474" target="_blank" class="btn btn-teal">Chat WhatsApp</a>
             <a href="CV_Fitria_Rozi_Data_Analyst.pdf" download class="btn btn-ghost">Unduh CV</a>
+            <a href="Portfolio_Fitria_Rozi_Data_Analyst.pdf" download class="btn btn-ghost">Unduh Portfolio</a>
           </div>
         </div>
         <div class="hero-text-in trust-row">
@@ -355,7 +362,7 @@
         <div class="contact-details">
           <a href="https://www.linkedin.com/in/fitria-rozi-6a344a1b1/" target="_blank">linkedin.com/in/fitria-rozi</a>
           <a href="https://github.com/jifua/Portofolio_Fitria-Rozi" target="_blank">github.com/jifua</a>
-          <span>West Sumatera, Indonesia</span>
+          <span>Batam,Riau Island, Indonesia</span>
         </div>
       </div>
     </div>
@@ -375,6 +382,17 @@
       entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Download dropdown toggle
+    const ddTrigger = document.getElementById('ddTrigger');
+    const ddMenu = document.getElementById('ddMenu');
+    if (ddTrigger && ddMenu) {
+      ddTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ddMenu.classList.toggle('open');
+      });
+      document.addEventListener('click', () => ddMenu.classList.remove('open'));
+    }
   </script>
 </body>
 </html>
